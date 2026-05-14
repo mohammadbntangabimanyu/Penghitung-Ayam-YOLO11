@@ -19,13 +19,10 @@ Sistem *Computer Vision* berbasis Python untuk mendeteksi dan menghitung jumlah 
 
 ## 📂 Struktur Direktori Dasar
 
-Untuk menjaga agar ukuran repositori GitHub tetap ringan, file model dan video input diabaikan melalui `.gitignore`. Anda perlu menyiapkan struktur folder berikut secara lokal setelah melakukan *clone*:
-
-```text
 YOLO_PENGHITUNG_AYAM/
 │
-├── data/                   # (Buat folder ini) Masukkan video sumber (misal: video_kandang_2.mp4)
-├── models/                 # (Buat folder ini) Masukkan file model AI (best_v4.pt)
+├── data/                   # Berisi video sumber (misal: video_kandang_2.mp4
+├── models/                 # Berisi model ai
 ├── output/                 # Folder tempat sistem menyimpan video hasil eksekusi
 ├── main.py                 # Script utama pendeteksi
 ├── .gitignore              # Konfigurasi file yang diabaikan Git
