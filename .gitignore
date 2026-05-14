@@ -1,0 +1,14 @@
+# Mengabaikan folder Virtual Environment
+kandang_env/
+
+# Mengabaikan Model YOLO (ukurannya besar)
+models/*.pt
+*.pt
+
+# Mengabaikan Dataset, Video Input, dan Video Output
+data/
+output/
+
+# Mengabaikan Cache Python
+__pycache__/
+*.pyc
