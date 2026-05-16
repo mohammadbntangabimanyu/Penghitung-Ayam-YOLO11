@@ -2,14 +2,14 @@ import cv2
 import os
 from ultralytics import YOLO
 
-# 1. Load Model V4
-model = YOLO('models/best_v4.pt')
-video_path = 'data/video_kandang_2.mp4'
+# 1. Load Model 
+model = YOLO('models/best_v5.pt')
+video_path = 'data/video_kandang_6.mp4'
 cap = cv2.VideoCapture(video_path)
 
 # --- SETUP PEREKAM VIDEO KE FOLDER OUTPUT ---
 # Memastikan folder output ada agar tidak error
-os.makedirs('output', exist_ok=True)
+#os.makedirs('output', exist_ok=True)
 
 # Ambil resolusi dan FPS dari video asli
 frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
@@ -17,7 +17,7 @@ frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 fps = int(cap.get(cv2.CAP_PROP_FPS))
 
 # Buat alat perekam
-output_path = 'output/hasil_deteksi_kandang_2.mp4'
+output_path = 'output/hasil_deteksi_kandang_6.mp4'
 fourcc = cv2.VideoWriter_fourcc(*'mp4v') 
 out = cv2.VideoWriter(output_path, fourcc, fps, (frame_width, frame_height))
 # --------------------------------------------
@@ -37,8 +37,8 @@ while cap.isOpened():
     if not success:
         break
 
-    # 2. Menggunakan BoT-SORT dengan angka sakti conf=0.375
-    results = model.track(frame, persist=True, conf=0.375, tracker="botsort.yaml", verbose=False)
+    # 2. Menggunakan BoT-SORT dengan penyesuaian untuk Occlusion (Tumpang Tindih)
+    results = model.track(frame, persist=True, conf=0.25, iou=0.6, tracker="botsort.yaml", verbose=False)
 
     ayam_di_layar = 0
     annotated_frame = frame.copy()
